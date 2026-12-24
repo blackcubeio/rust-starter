@@ -8,18 +8,25 @@ import * as globalAttributes from './app/attributes/index';
 
 declare var webpackBaseUrl: string;
 declare var __webpack_public_path__: string;
-if ((window as any).webpackBaseUrl) {
-    __webpack_public_path__ = webpackBaseUrl;
-} else {
-    __webpack_public_path__ = '';
+// webpack only: vite resolves its files from the URL of the module
+if (typeof __webpack_public_path__ !== 'undefined') {
+    if ((window as any).webpackBaseUrl) {
+        __webpack_public_path__ = webpackBaseUrl;
+    } else {
+        __webpack_public_path__ = '';
+    }
 }
 
-declare var PRODUCTION:boolean;
+// webpack defines PRODUCTION, vite defines APP_MODE
+declare var PRODUCTION: boolean;
+declare var APP_MODE: string;
+const isProduction = (typeof PRODUCTION !== 'undefined' && PRODUCTION === true)
+    || (typeof APP_MODE !== 'undefined' && APP_MODE === 'production');
 
 const page = globalThis['document'].body as HTMLElement;
 const au = new Aurelia();
 
-if(typeof PRODUCTION === 'undefined' || PRODUCTION == false) {
+if (isProduction === false) {
     au.register(LoggerConfiguration.create({
         level: LogLevel.trace,
         colorOptions: 'colors',
