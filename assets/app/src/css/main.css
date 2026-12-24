@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+/* The sources Tailwind reads the classes from */
+@source "../../../../views/**/*.stpl";
+@source "../../../../src/widgets/**/*.rs";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --container-page: 90rem;
+
+    /* primary — dboard navy */
+    --color-primary-50:  #e6f0fa;
+    --color-primary-100: #b8d4f0;
+    --color-primary-200: #8ab8e5;
+    --color-primary-300: #5c9cd9;
+    --color-primary-400: #3080cc;
+    --color-primary-500: #1a66b3;
+    --color-primary-600: #145091;
+    --color-primary-700: #0f3d70;
+    --color-primary-800: #0c2e55;
+    --color-primary-900: #0c2340;
+
+    /* secondary — dboard slate */
+    --color-secondary-50:  #f8fafc;
+    --color-secondary-100: #f1f5f9;
+    --color-secondary-200: #e2e8f0;
+    --color-secondary-300: #cbd5e1;
+    --color-secondary-400: #94a3b8;
+    --color-secondary-500: #64748b;
+    --color-secondary-600: #475569;
+    --color-secondary-700: #334155;
+    --color-secondary-800: #1e293b;
+    --color-secondary-900: #0f172a;
+
+    /* accent — dboard yellow */
+    --color-accent-50:  #fefffe;
+    --color-accent-100: #feffc7;
+    --color-accent-200: #ffff99;
+    --color-accent-300: #ffff5c;
+    --color-accent-400: #ffff00;
+    --color-accent-500: #e6e600;
+    --color-accent-600: #b3b300;
+    --color-accent-700: #808000;
+    --color-accent-800: #4d4d00;
+    --color-accent-900: #333300;
+
+    /* danger */
+    --color-danger-50:  #fef2f2;
+    --color-danger-100: #fee2e2;
+    --color-danger-200: #fecaca;
+    --color-danger-300: #fca5a5;
+    --color-danger-400: #f87171;
+    --color-danger-500: #ef4444;
+    --color-danger-600: #dc2626;
+    --color-danger-700: #b91c1c;
+    --color-danger-800: #991b1b;
+    --color-danger-900: #7f1d1d;
+
+    /* warning */
+    --color-warning-50:  #fff7ed;
+    --color-warning-100: #ffedd5;
+    --color-warning-200: #fed7aa;
+    --color-warning-300: #fdba74;
+    --color-warning-400: #fb923c;
+    --color-warning-500: #f97316;
+    --color-warning-600: #ea580c;
+    --color-warning-700: #c2410c;
+    --color-warning-800: #9a3412;
+    --color-warning-900: #7c2d12;
+
+    /* success */
+    --color-success-50:  #f0fdf4;
+    --color-success-100: #dcfce7;
+    --color-success-200: #bbf7d0;
+    --color-success-300: #86efac;
+    --color-success-400: #4ade80;
+    --color-success-500: #22c55e;
+    --color-success-600: #16a34a;
+    --color-success-700: #15803d;
+    --color-success-800: #166534;
+    --color-success-900: #14532d;
+
+    /* info */
+    --color-info-50:  #eff6ff;
+    --color-info-100: #dbeafe;
+    --color-info-200: #bfdbfe;
+    --color-info-300: #93c5fd;
+    --color-info-400: #60a5fa;
+    --color-info-500: #3b82f6;
+    --color-info-600: #2563eb;
+    --color-info-700: #1d4ed8;
+    --color-info-800: #1e40af;
+    --color-info-900: #1e3a8a;
+}
+
+@layer base {
+    html, body {
+        background: var(--color-secondary-50);
+        color: var(--color-secondary-900);
+    }
+    html.dark, html.dark body {
+        background: var(--color-secondary-900);
+        color: var(--color-secondary-50);
+    }
+    ::selection {
+        background: var(--color-primary-500);
+        color: var(--color-secondary-50);
+    }
+    img, svg {
+        display: block;
+    }
+    body.no-scroll {
+        overflow: hidden;
+    }
+}
+
+.ulink {
+    position: relative;
+    display: inline-block;
+}
+.ulink::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform .45s cubic-bezier(.8, 0, .2, 1);
+}
+.ulink:hover::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+}
+
+.cta {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .55em;
+    transition: color .25s;
+}
+.cta .arrow {
+    display: inline-block;
+    transition: transform .35s cubic-bezier(.6, 0, .2, 1);
+}
+.cta:hover .arrow {
+    transform: translateX(.3em);
+}
+
+.fade-up {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .6s ease, transform .6s ease;
+}
+.fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h1 em, h2 em, h3 em, h4 em, h5 em, h6 em, .title-accent em {
+    font-style: normal;
+    font-weight: 300;
+    opacity: .9;
+}
+h1 mark, h2 mark, h3 mark, h4 mark, h5 mark, h6 mark, .title-accent mark {
+    background: transparent;
+    color: var(--color-primary-600);
+}
+html.dark h1 mark, html.dark h2 mark, html.dark h3 mark,
+html.dark h4 mark, html.dark h5 mark, html.dark h6 mark,
+html.dark .title-accent mark {
+    color: var(--color-primary-300);
+}
+
+.theme-inverted h1 mark, .theme-inverted h2 mark, .theme-inverted h3 mark,
+.theme-inverted h4 mark, .theme-inverted h5 mark, .theme-inverted h6 mark,
+.theme-inverted .title-accent mark {
+    color: var(--color-primary-300);
+}
+html.dark .theme-inverted h1 mark, html.dark .theme-inverted h2 mark,
+html.dark .theme-inverted h3 mark, html.dark .theme-inverted h4 mark,
+html.dark .theme-inverted h5 mark, html.dark .theme-inverted h6 mark,
+html.dark .theme-inverted .title-accent mark {
+    color: var(--color-primary-600);
+}
+
+.rich strong {
+    color: var(--color-primary-800);
+    font-weight: 600;
+}
+html.dark .rich strong {
+    color: var(--color-primary-200);
+}
+.rich u {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+.rich s {
+    background: var(--color-primary-100);
+    padding: 0 .2em;
+    text-decoration: line-through;
+    text-decoration-color: var(--color-primary-700);
+}
+html.dark .rich s {
+    background: var(--color-primary-900);
+    text-decoration-color: var(--color-primary-200);
+}
+.rich ul, .rich ol {
+    padding-left: 1.5em;
+}
+.rich ol li {
+    list-style: decimal outside;
+}
+.rich ul li, .rich ol li[data-list="bullet"] {
+    list-style: disc outside;
+}
+.rich ul li::marker, .rich ol li::marker {
+    color: var(--color-primary-600);
+}
+
+.rule {
+    border-color: var(--color-secondary-200);
+}
+html.dark .rule {
+    border-color: var(--color-secondary-800);
+}
+
+.drawer {
+    transition: translate .55s cubic-bezier(.7, 0, .2, 1), visibility 0s;
+}
+.drawer.invisible {
+    transition: translate .55s cubic-bezier(.7, 0, .2, 1), visibility .55s;
+}
+
+.field {
+    border: 1px solid var(--color-secondary-200);
+    background: transparent;
+    transition: border-color .2s;
+}
+html.dark .field {
+    border-color: var(--color-secondary-800);
+}
+.field:focus {
+    outline: none;
+    border-color: var(--color-primary-500);
+}
+.field:-webkit-autofill,
+.field:-webkit-autofill:hover,
+.field:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 100px var(--color-secondary-50) inset;
+    -webkit-text-fill-color: var(--color-secondary-900);
+    caret-color: var(--color-secondary-900);
+    transition: background-color 5000s ease-in-out 0s;
+}
+html.dark .field:-webkit-autofill,
+html.dark .field:-webkit-autofill:hover,
+html.dark .field:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 100px var(--color-secondary-900) inset;
+    -webkit-text-fill-color: var(--color-secondary-50);
+    caret-color: var(--color-secondary-50);
+}
+
+.spec {
+    background: var(--color-secondary-100);
+    border-bottom: 1px solid var(--color-secondary-200);
+}
+html.dark .spec {
+    background: var(--color-secondary-800);
+    border-color: var(--color-secondary-700);
+}

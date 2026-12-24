@@ -1,0 +1,1 @@
+<a class="ulink self-end font-mono text-xs uppercase tracking-widest mt-2 text-primary-600 dark:text-primary-300" href="<%= url %>"><%- encode(label) %> <span class="arrow">→</span></a>

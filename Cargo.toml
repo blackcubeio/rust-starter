@@ -1,0 +1,37 @@
+[package]
+name = "starter-cms"
+edition = "2024"
+rust-version = "1.99"
+description = "Blackcube CMS starter for axum: the pages, the views and the front of the Yii starter, rendered with Sailfish and enhanced by Aurelia."
+authors = ["Philippe Gaultier <philippe@blackcube.io>"]
+license = "BSD-3-Clause"
+publish = false
+
+[dependencies]
+axum = "0.8"
+axum-cms = "1.0"
+blackcube-dcore = "1.0"
+blackcube-php-compat = "1.1"
+blackcube-ssr = "1.0"
+chrono = "0.4"
+dotenvy = "0.15"
+formatjs_icu_messageformat = "0.3"
+missive = { version = "0.8", features = ["mailjet"] }
+percent-encoding = "2"
+regex = "1"
+rust_icu_uloc = "5.8"
+sailfish = "0.11"
+sea-orm = { version = "2.0.4", default-features = false, features = ["sqlx-mysql", "runtime-tokio-rustls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_urlencoded = "0.7"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal"] }
+tower-http = { version = "0.7", features = ["fs"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+validator = { version = "0.21", features = ["derive"] }
+
+[lints.clippy]
+# Blackcube signature: explicit comparison (`x == false`), never `!x`.
+bool_comparison = "allow"

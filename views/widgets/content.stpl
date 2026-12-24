@@ -1,0 +1,19 @@
+<% let has_image = image != ""; %>
+<section>
+    <div class="mx-auto max-w-page w-full px-6 lg:px-10 py-10 lg:py-14">
+    <div blackcube-fade-up class="<%= classes(&[Some("flex flex-col"), Some(if position == "left" { "lg:flex-row-reverse" } else { "lg:flex-row" }), Some("gap-10 lg:gap-16 items-center fade-up")]) %>">
+<% if description != "" { %>
+        <div class="<%= classes(&[Some("rich w-full"), Some(if has_image == true { "lg:w-1/2" } else { "lg:w-2/3" }), Some("space-y-4 text-base leading-relaxed")]) %>">
+            <%- description %>
+        </div>
+<% } %>
+<% if has_image == true { %>
+        <div class="w-full lg:w-1/2">
+            <div class="aspect-square overflow-hidden border rule">
+                <img class="w-full h-full object-cover grayscale-85 contrast-105 dark:contrast-95 dark:brightness-85" src="<%= image %>" alt="<%= alt %>">
+            </div>
+        </div>
+<% } %>
+    </div>
+    </div>
+</section>

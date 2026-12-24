@@ -1,0 +1,42 @@
+<section>
+    <div class="mx-auto max-w-page w-full px-6 lg:px-10 py-10 lg:py-14">
+        <p class="font-mono text-xs uppercase tracking-widest opacity-60 mb-8 flex items-center gap-3">
+            <span class="inline-block w-6 h-px bg-current"></span>
+            <% if let Some(http_code) = http_code { %><%= http_code %> — <% } %><%- label %>
+        </p>
+<% if let Some(http_code) = http_code { %>
+        <p class="font-bold tracking-tight leading-none text-7xl sm:text-8xl md:text-9xl opacity-15 select-none"><%= http_code %></p>
+<% } %>
+        <h1 class="mt-6 <%= heading_class(1) %>"><%- label %></h1>
+<% if description != "" { %>
+        <div class="rich mt-6 max-w-2xl text-base leading-relaxed opacity-85 space-y-3">
+            <%- description %>
+        </div>
+<% } %>
+<% if path != "" { %>
+        <div class="mt-6 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-widest opacity-70 max-w-full">
+            <span class="opacity-60"><%- url_label %></span>
+            <code class="truncate"><%- encode(&path) %></code>
+        </div>
+<% } %>
+<% if causes.is_empty() == false { %>
+        <div class="mt-8 max-w-full">
+<% for (index, cause) in causes.iter().enumerate() { %>
+            <div class="mt-4 font-mono text-xs leading-relaxed border-l-2 border-current opacity-80 pl-4">
+                <p class="uppercase tracking-widest opacity-60">
+                    <%= if index == 0 { "Exception" } else { "Caused by" } %><%= cause.code %>
+                    <span class="opacity-70">— <%- encode(cause.name) %></span>
+                </p>
+                <p class="mt-1"><code class="whitespace-pre-wrap break-words"><%- encode(&cause.message) %></code></p>
+                <pre class="mt-2 overflow-x-auto whitespace-pre text-[11px] opacity-80"><%- encode(&cause.stack) %></pre>
+            </div>
+<% } %>
+        </div>
+<% } %>
+        <div class="mt-10">
+            <a href="/" class="inline-flex items-center gap-2 bg-secondary-900 text-secondary-50 dark:bg-secondary-50 dark:text-secondary-900 px-6 py-3 font-mono text-xs uppercase tracking-widest hover:bg-primary-700 hover:text-secondary-50 dark:hover:bg-primary-300 dark:hover:text-secondary-900 transition-colors">
+                <%- home_label %>
+            </a>
+        </div>
+    </div>
+</section>

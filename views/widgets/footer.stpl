@@ -1,0 +1,10 @@
+<footer class="font-mono text-xs uppercase tracking-widest">
+    <div class="mx-auto max-w-page w-full px-6 lg:px-10 py-8 flex flex-col md:flex-row gap-6 md:items-center md:justify-between">
+        <a class="flex items-center gap-3 opacity-90" href="<%= home_url %>"><%+ Logo { css_class: "h-5 w-5 text-secondary-900 dark:text-secondary-50" } %><span class="opacity-70">© 2026. All Rights Reserved.</span></a>
+        <nav class="flex flex-wrap gap-x-7 gap-y-2">
+<% for nav_item in &nav_items { %>
+            <a class="ulink"<%- attr("href", nav_item.url.as_deref()) %>><%- encode(&nav_item.name) %></a>
+<% } %>
+        </nav>
+    </div>
+</footer>

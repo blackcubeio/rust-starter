@@ -1,0 +1,15 @@
+{
+    "builders": [
+        "vite"
+    ],
+    "sourceDir": "assets/app/src",
+    "outputBaseDir": "assets/app",
+    "entry": {
+        "app": "startup.ts"
+    },
+    "subDirectories": {
+        "js": "js",
+        "css": "css"
+    },
+    "catalog": "assets-catalog.json"
+}
