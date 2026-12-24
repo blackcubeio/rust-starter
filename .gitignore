@@ -1,0 +1,13 @@
+.idea
+*.iml
+.claude
+.DS_Store
+.env
+.env.*
+!.env.example
+/target
+node_modules
+package-lock.json
+public/cache
+.vite-cache
+/runtime
