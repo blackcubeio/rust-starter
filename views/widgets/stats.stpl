@@ -1,0 +1,16 @@
+<section class="bg-secondary-100 dark:bg-secondary-800">
+    <div class="mx-auto max-w-page w-full px-6 lg:px-10 py-12 lg:py-14">
+    <dl class="grid grid-cols-2 md:grid-cols-3 gap-8 text-center">
+<% for stat in &stats { %>
+        <div blackcube-fade-up class="fade-up">
+<% if stat.title != "" { %>
+            <dt class="title-accent font-bold text-3xl md:text-4xl tracking-tight leading-none"><%- stat.title %></dt>
+<% } %>
+<% if stat.description != "" { %>
+            <dd class="ml-0 font-mono text-xs uppercase tracking-widest mt-3 opacity-90"><%- stat.description %></dd>
+<% } %>
+        </div>
+<% } %>
+    </dl>
+    </div>
+</section>

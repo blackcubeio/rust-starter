@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script>
+            (function () {
+                try {
+                    var stored = localStorage.getItem('bc-mode');
+                    var isDark = false;
+                    if (stored !== null) {
+                        isDark = JSON.parse(stored) === 'dark';
+                    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                        isDark = true;
+                    }
+                    if (isDark) {
+                        document.documentElement.classList.add('dark');
+                    }
+                } catch (e) {}
+            })();
+        </script>
+        <title>Titre &amp; "sous-titre"</title>
+        <meta name="a" content="b">
+        <link rel="icon" href="/c">    </head>
+    <body class="font-sans antialiased">
+<header>en-tête</header><div class="mx-auto max-w-page w-full flex">
+    <aside class="hidden md:block w-64 shrink-0 sticky top-32 h-screen overflow-y-auto border-r rule px-6 lg:px-10 py-10">
+        <nav>menu</nav>    </aside>
+    <main id="main" class="flex-1 min-w-0">
+        <section>héros</section>        <section>un</section>
+<section>deux</section>        <div class="mx-auto max-w-page w-full px-6 lg:px-10 py-10 lg:py-14">
+            <nav>suite</nav>        </div>
+    </main>
+    <aside class="hidden xl:block w-56 shrink-0 sticky top-32 h-screen overflow-y-auto py-10 pr-6 lg:pr-10" blackcube-toc=""></aside>
+</div>
+<footer>pied</footer>        <script src="/d.js" type="module" defer></script>    </body>
+</html>

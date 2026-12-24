@@ -1,0 +1,11 @@
+<% include!("../layouts/main-open.stpl"); %>
+<%- page.header %>
+
+<main>
+<%- page.hero %>
+<%- page.blocs.join("\n") %>
+
+</main>
+
+<%- page.footer %>
+<% include!("../layouts/main-close.stpl"); %>

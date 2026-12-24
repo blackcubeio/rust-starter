@@ -1,0 +1,4 @@
+        <%- page.layout.body_scripts.join("\n        ") %>
+
+    </body>
+</html>

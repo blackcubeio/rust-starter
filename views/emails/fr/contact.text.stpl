@@ -1,0 +1,8 @@
+Nouveau message depuis le formulaire de contact :
+
+Nom : <%- contact.name %>
+Email : <%- contact.email %>
+<% if contact.company != "" { %>Société : <%- contact.company %>
+<% } %>
+Message :
+<%- contact.message %>

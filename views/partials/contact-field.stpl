@@ -1,0 +1,11 @@
+<div class="flex flex-col gap-2">
+    <label for="<%= field.id %>"><%- encode(&field.label) %><% if field.required == true { %><span class="opacity-60"> *</span><% } %></label>
+<% if let Some(kind) = kind { %>
+    <input type="<%= kind %>" name="<%= field.name %>"<%- attr("value", field.value.as_deref()) %> id="<%= field.id %>"<% if field.required == true { %> required<% } %><%- attr("maxlength", field.max_length.map(|length| length.to_string()).as_deref()) %> autocomplete="<%= autocomplete %>" class="field px-4 py-3 text-base">
+<% } else { %>
+    <textarea name="<%= field.name %>" id="<%= field.id %>"<% if field.required == true { %> required<% } %><%- attr("maxlength", field.max_length.map(|length| length.to_string()).as_deref()) %> placeholder="<%= placeholder %>" rows="6" class="field px-4 py-3 text-base resize-y"><%- encode(field.value.as_deref().unwrap_or_default()) %></textarea>
+<% } %>
+<% if let Some(error) = &field.error { %>
+    <p class="text-xs text-danger-600 dark:text-danger-400"><%- encode(error) %></p>
+<% } %>
+</div>

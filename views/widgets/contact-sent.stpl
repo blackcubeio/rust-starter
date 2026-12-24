@@ -1,0 +1,13 @@
+<section id="contact">
+    <div class="mx-auto max-w-page w-full px-6 lg:px-10 py-10 lg:py-14">
+        <div blackcube-fade-up class="border-l-4 border-success-500 bg-success-50 dark:bg-success-900/30 p-8 flex flex-col gap-3 max-w-3xl fade-up">
+            <div class="font-mono text-xs uppercase tracking-widest text-success-700 dark:text-success-300"><%- encode(&label) %></div>
+<% if title != "" { %>
+            <h3 class="<%= heading_class(3) %>"><%- title %></h3>
+<% } %>
+<% if description != "" { %>
+            <div class="rich text-base leading-relaxed opacity-90 space-y-3"><%- description %></div>
+<% } %>
+        </div>
+    </div>
+</section>

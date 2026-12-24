@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact depuis blackcube.io</title>
+</head>
+<body>
+<p>Nouveau message depuis le formulaire de contact :</p>
+<p>
+    Nom : <%= contact.name %><br>
+    Email : <a href="mailto:<%= contact.email %>"><%= contact.email %></a>
+<% if contact.company != "" { %>    <br>Société : <%= contact.company %>
+<% } %></p>
+<p style="white-space: pre-wrap"><%= contact.message %></p>
+</body>
+</html>

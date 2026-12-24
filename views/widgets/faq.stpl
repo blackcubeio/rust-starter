@@ -1,0 +1,7 @@
+<section>
+    <div class="mx-auto max-w-page w-full px-6 lg:px-10 py-10 lg:py-14">
+    <div blackcube-fade-up class="flex flex-col border-t border-b rule fade-up">
+        <%+ FaqItem { title: &title, description: &description, css_class: "group" } %>
+    </div>
+    </div>
+</section>

@@ -1,0 +1,29 @@
+<section id="contact">
+    <div class="mx-auto max-w-page w-full px-6 lg:px-10 py-10 lg:py-14">
+        <div blackcube-fade-up class="flex flex-col lg:flex-row gap-10 lg:gap-16 max-w-5xl fade-up">
+            <div class="w-full lg:w-2/5">
+                <p class="font-mono text-xs uppercase tracking-widest opacity-60 mb-6">Formulaire</p>
+                <div class="rich text-base leading-relaxed opacity-90 space-y-3"><p>Une description.</p></div>
+            </div>
+            <form method="POST" action="#contact" novalidate class="w-full lg:w-3/5 flex flex-col gap-5">
+                <input type="hidden" name="_csrf" value="jeton">
+                <div class="flex flex-col gap-2">
+                    <label for="contactform-name">Nom<span class="opacity-60"> *</span></label>
+                    <input type="text" name="ContactForm[name]" id="contactform-name" required maxlength="255" autocomplete="name" class="field px-4 py-3 text-base">
+                    <p class="text-xs text-danger-600 dark:text-danger-400">Le nom ne peut pas être vide &amp; l'erreur.</p>
+                </div>                <div class="flex flex-col gap-2">
+                    <label for="contactform-email">Email<span class="opacity-60"> *</span></label>
+                    <input type="email" name="ContactForm[email]" value="jean@example.com" id="contactform-email" required maxlength="255" autocomplete="email" class="field px-4 py-3 text-base">
+                </div>                <div class="flex flex-col gap-2">
+                    <label for="contactform-company">Société</label>
+                    <input type="text" name="ContactForm[company]" value="Acme &amp; &lt;Fils&gt; &quot;SA&quot;" id="contactform-company" maxlength="255" autocomplete="organization" class="field px-4 py-3 text-base">
+                </div>                <div class="flex flex-col gap-2">
+                    <label for="contactform-message">Message<span class="opacity-60"> *</span></label>
+                    <textarea name="ContactForm[message]" id="contactform-message" required maxlength="65535" placeholder="Votre message…" rows="6" class="field px-4 py-3 text-base resize-y">Bonjour, c'est &lt;un&gt; test &amp; rien d'autre</textarea>
+                </div>                <div class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
+                    <button type="submit" class="inline-flex items-center gap-2 bg-secondary-900 text-secondary-50 dark:bg-secondary-50 dark:text-secondary-900 px-6 py-3 font-mono text-xs uppercase tracking-widest hover:bg-primary-700 hover:text-secondary-50 dark:hover:bg-primary-300 dark:hover:text-secondary-900 transition-colors cursor-pointer">Envoyer →</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
