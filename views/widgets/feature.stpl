@@ -1,0 +1,20 @@
+<section>
+    <div class="mx-auto max-w-page w-full px-6 lg:px-10 py-10 lg:py-14">
+    <article blackcube-fade-up class="max-w-md border rule p-7 flex flex-col gap-3 fade-up">
+        <div class="flex items-center gap-3 mb-2">
+            <span class="inline-flex items-center justify-center w-10 h-10 border rule font-mono text-xs shrink-0">
+                <%- if icon == "" { "●" } else { icon.as_str() } %>
+            </span>
+<% if title != "" { %>
+            <h4 class="<%= heading_class(4) %>"><%- title %></h4>
+<% } %>
+        </div>
+<% if description != "" { %>
+        <p class="text-sm leading-relaxed opacity-80"><%- description %></p>
+<% } %>
+<% if let Some(link) = &link { %>
+        <%+ FeatureLink { label: &link.label, url: &link.url } %>
+<% } %>
+    </article>
+    </div>
+</section>

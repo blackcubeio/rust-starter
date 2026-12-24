@@ -1,0 +1,22 @@
+<% include!("../layouts/main-open.stpl"); %>
+<%- page.header %>
+
+<main>
+<%- page.hero %>
+<% if has_error_bloc == false { %>
+<%+ ErrorDefault {
+    code: 500,
+    title: "Erreur interne",
+    description: "Une erreur inattendue est survenue. Nos équipes en ont été notifiées.",
+    detail_label: "Horodatage :",
+    detail: &timestamp,
+    detail_class: "",
+    code_class: None,
+} %>
+<% } %>
+<%- page.blocs.join("\n") %>
+
+</main>
+
+<%- page.footer %>
+<% include!("../layouts/main-close.stpl"); %>

@@ -1,0 +1,12 @@
+<section>
+    <div class="mx-auto max-w-page w-full px-6 lg:px-10 py-12">
+    <div blackcube-fade-up class="<%= frame_class %> fade-up">
+<% if title != "" { %>
+        <h4 class="<%= heading_class(4) %>"><%- title %></h4>
+<% } %>
+<% if description != "" { %>
+        <div class="rich text-sm leading-relaxed opacity-90 space-y-3"><%- description %></div>
+<% } %>
+    </div>
+    </div>
+</section>

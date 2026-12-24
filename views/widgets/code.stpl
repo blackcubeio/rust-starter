@@ -1,0 +1,11 @@
+<section>
+    <div class="mx-auto max-w-page w-full px-6 lg:px-10 py-10 lg:py-14">
+    <figure blackcube-fade-up class="border rule overflow-hidden fade-up">
+        <figcaption class="bg-secondary-100 dark:bg-secondary-800 border-b rule px-4 py-2 flex items-center justify-between font-mono text-xs">
+            <span class="opacity-80"><%- filename %></span>
+            <span class="uppercase tracking-widest opacity-60"><%- language %></span>
+        </figcaption>
+        <pre class="text-sm leading-relaxed overflow-x-auto"><code class="hljs language-<%= language %> p-4 block"><%- encode(&code) %></code></pre>
+    </figure>
+    </div>
+</section>

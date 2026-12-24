@@ -1,0 +1,22 @@
+<% include!("../layouts/main-open.stpl"); %>
+<%- page.header %>
+
+<main>
+<%- page.hero %>
+<% if has_error_bloc == false { %>
+<%+ ErrorDefault {
+    code: 404,
+    title: "Page introuvable",
+    description: "La page que vous cherchez n'existe pas ou a été déplacée.",
+    detail_label: "URL :",
+    detail: &path,
+    detail_class: "max-w-full",
+    code_class: Some("truncate"),
+} %>
+<% } %>
+<%- page.blocs.join("\n") %>
+
+</main>
+
+<%- page.footer %>
+<% include!("../layouts/main-close.stpl"); %>

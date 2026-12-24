@@ -1,0 +1,9 @@
+<details class="<%= css_class %>">
+    <summary class="cursor-pointer flex items-center justify-between gap-4 py-5 list-none">
+        <span class="text-lg font-semibold tracking-tight"><%- title %></span>
+        <span class="font-mono text-xl group-open:rotate-45 transition-transform select-none">+</span>
+    </summary>
+<% if description != "" { %>
+    <div class="rich pb-5 text-base leading-relaxed opacity-85 max-w-3xl space-y-3"><%- description %></div>
+<% } %>
+</details>

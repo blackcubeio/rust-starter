@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script>
+            (function () {
+                try {
+                    var stored = localStorage.getItem('bc-mode');
+                    var isDark = false;
+                    if (stored !== null) {
+                        isDark = JSON.parse(stored) === 'dark';
+                    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                        isDark = true;
+                    }
+                    if (isDark) {
+                        document.documentElement.classList.add('dark');
+                    }
+                } catch (e) {}
+            })();
+        </script>
+        <title>Titre &amp; "sous-titre"</title>
+        <meta name="a" content="b">
+        <link rel="icon" href="/c">    </head>
+    <body class="font-sans antialiased">
+<header>en-tête</header><main>
+<section>héros</section><section>un</section>
+<section>deux</section></main>
+<footer>pied</footer>        <script src="/d.js" type="module" defer></script>    </body>
+</html>
