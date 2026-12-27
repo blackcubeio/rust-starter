@@ -37,6 +37,17 @@ point — keep what fits, change the rest.
 The pages, the templates and the front are the ones of the [Yii starter](https://github.com/blackcubeio/starter): on
 the same database, both write the same HTML.
 
+## Related starters
+
+This starter exists on five technologies, on the same database and the same content:
+
+| Starter | |
+|---|---|
+| [Yii](https://github.com/blackcubeio/starter) | PHP, Yii3, PHP views. It creates the tables, imports the sample content and carries the admin panel |
+| [Slim](https://github.com/blackcubeio/slim-starter) | PHP, Slim 4, Twig templates |
+| [Laravel](https://github.com/blackcubeio/laravel-starter) | PHP, Laravel, Blade views |
+| [NestJS](https://github.com/blackcubeio/nestjs-starter) | Node.js, NestJS, Eta views |
+
 ## Requirements
 
 - Rust, the version `rust-version` names in `Cargo.toml`
@@ -69,10 +80,9 @@ cp .env.example .env
 | `MAILJET_API_KEY`       | Key of the Mailjet API                                                               |
 | `MAILJET_API_SECRET`    | Secret of the Mailjet API                                                            |
 
-This starter does not create the tables and has no administration panel: the tables are the ones the migrations of
-`blackcube/dcore` create, the content is managed with [dboard](https://github.com/blackcubeio/dboard). The
-[Yii starter](https://github.com/blackcubeio/starter) creates the tables, imports a sample content
-(`php yii.php migrate:up`, `php yii.php app:seed`) and carries the panel; this starter then reads the same database.
+This starter does not create the tables: they are the ones the migrations of `blackcube/dcore` create. The
+[Yii starter](https://github.com/blackcubeio/starter) creates them and imports a sample content
+(`php yii.php migrate:up`, `php yii.php app:seed`); this starter then reads the same database.
 `FILESYSTEM_LOCAL_PATH` is the folder the panel stores the files in (`data/files` of the Yii starter).
 
 ## Build and run
@@ -94,9 +104,30 @@ The application listens on `127.0.0.1` and is meant to sit behind a proxy that f
 `X-Forwarded-Proto` and `X-Forwarded-For`. It is started from its own folder: the built front and the cache of the
 derived images are read under it. The templates are compiled into the binary.
 
+## Administration
+
+This starter has no administration panel. The content is managed with
+[dboard](https://github.com/blackcubeio/dboard), on the same database: the
+[Yii starter](https://github.com/blackcubeio/starter) carries it, the
+[Slim](https://github.com/blackcubeio/slim-starter) and [Laravel](https://github.com/blackcubeio/laravel-starter)
+starters run it through `blackcube/dboard-bridge`.
+
+## Configuration
+
 The CMS is mounted by `axum-cms` (`src/main.rs`): the database, the files of the contents, the routing of the pages,
-`sitemap.xml`, `robots.txt`, `llms.txt`, the Markdown version of a page, the cache of the derived images and the CSRF
-token are the crate's.
+the special routes, the cache of the derived images and the CSRF token are the crate's.
+
+```rust
+let options = CmsOptions {
+    default_locale: Some(DEFAULT_LOCALE.to_owned()),
+    excluded_prefixes: vec!["assets/".to_owned()],
+    xeo: true,
+    md_alternate: true,
+    ..CmsOptions::default()
+};
+```
+
+The handlers are named by their route in `CmsHandlers`, given to `Cms::from_settings` with the options.
 
 ## Layout
 
@@ -145,6 +176,18 @@ let handlers = CmsHandlers::<Site>::new()
 `CmsHandlers`, `CmsException` and the extractors `PageRequest` is made of (`CmsElement`, `CmsScope`, `CmsLocale`,
 `CmsUri`, `CmsXeo`, `CsrfToken`) are the contract of `axum-cms`. `Page` is the example: it opens the page (language,
 widgets of the blocs) and gives the template its header, its hero, its blocs, its footer and its layout.
+
+### Error handlers
+
+```rust
+let handlers = CmsHandlers::<Site>::new()
+    .error("not-found", 404, handlers::not_found)
+    .error("server-error", 500..=599, handlers::server_error)
+    .with_state(site.clone());
+```
+
+An error is handed to the handler that names its code, with the content of the type its route names: an unknown url
+is answered by `not_found`. `Option<CmsException>` gives the handler the exception.
 
 ## Writing a widget
 
@@ -225,6 +268,19 @@ placeholders filled by [formatjs_icu_messageformat](https://crates.io/crates/for
 The mails are sent by the API of Mailjet with [missive](https://crates.io/crates/missive): a mail is three templates
 in `views/emails/<locale>`, its subject, its HTML and its text. With `MAILJET_ENABLED=false` they are written in the
 log.
+
+## Special routes
+
+Answered by `axum-cms`, no code needed:
+
+| Route | Content-Type | Source |
+|---|---|---|
+| `/sitemap.xml` | `application/xml` | Active CMS slugs with sitemap metadata |
+| `/robots.txt` | `text/plain` | GlobalXeo "Robots" entry |
+| `/llms.txt` | `text/plain` | LlmMenu navigation tree |
+| `/llms-full.txt` | `text/plain` | LlmMenu tree with full markdown content |
+| `/{slug}.md` | `text/markdown` | Markdown export of any CMS page |
+| Redirects | 301/302 | Slugs with a target URL |
 
 ## Tests
 
